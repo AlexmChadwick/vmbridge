@@ -1,0 +1,21 @@
+VMBridge for Parallels Desktop
+==============================
+
+The product name is VMBridge. The tagline is "for Parallels Desktop".
+Parallels is a registered trademark of Parallels International GmbH.
+VMBridge is not affiliated with or endorsed by Parallels.
+
+The command is `vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases.
+
+This repository is a fork of parallels-pro-mcp-server by Jarod Wong
+(https://github.com/PopBot/parallels-pro-mcp-server). Code derived from that
+project stays under the MIT License. The original copyright notice and license
+text are in LICENSES/MIT-upstream.
+
+VMBridge is distributed under the MIT License (see LICENSE).
+
+The fork (https://github.com/AlexmChadwick/vmbridge) is by Alex
+Chadwick and was developed with Claude, Anthropic's AI model, working in
+Claude Code.
+
+Other third-party software is listed in THIRD_PARTY_NOTICES.

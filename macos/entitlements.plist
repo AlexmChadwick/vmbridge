@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- No app sandbox: the app and the bundled daemon call prlctl, launchd, and the
+     Parallels SDK, and the daemon listens on the Parallels host-only networks.
+     JIT and unsigned executable memory are for the bundled CPython. Library
+     validation is disabled so the signed Python extensions and an optional
+     Sparkle.framework load under the hardened runtime. -->
+<dict>
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.network.server</key>
+	<true/>
+</dict>
+</plist>

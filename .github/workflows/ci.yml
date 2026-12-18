@@ -1,0 +1,129 @@
+name: CI
+
+# Pushes to cursor/* branches do not start this workflow. A pull request
+# into main does, and so does a push to main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A newer push to the same branch or pull request cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }} on ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      # Pull requests run one Python version. Pushes to main keep the full matrix.
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        python-version: ${{ github.event_name == 'pull_request' && fromJSON('["3.12"]') || fromJSON('["3.10", "3.11", "3.12", "3.13"]') }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          version: "latest"
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --python ${{ matrix.python-version }}
+
+      - name: Run unit test suite with coverage
+        # scripts/run-tests.sh prepends the refusing prlctl stubs, loads the
+        # audit hook, and installs RefusingVmService. COVERAGE_SOURCE keeps
+        # the data file limited to parallels_mcp for the reports below.
+        # VMB_SKIP_INSTALL leaves the uv sync install in place. VMB_LIVE_HOST
+        # is left unset, so the guard stays on when the runner has no prlctl.
+        env:
+          COVERAGE_SOURCE: parallels_mcp
+          VMB_SKIP_INSTALL: "1"
+        run: |
+          bash scripts/run-tests.sh
+          uv run --python ${{ matrix.python-version }} coverage report -m
+
+      - name: Report coverage summary
+        run: |
+          echo "### 📊 Test Coverage Report (Python ${{ matrix.python-version }} on ${{ matrix.os }})" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          uv run --python ${{ matrix.python-version }} coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
+          uv run --python ${{ matrix.python-version }} coverage xml -o coverage.xml
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: coverage.xml
+          retention-days: 14
+
+      - name: Verify compilation
+        run: uv run --python ${{ matrix.python-version }} python -m compileall -q parallels_mcp main.py scripts
+
+      - name: Validate lockfile consistency
+        run: uv lock --check
+
+      - name: Validate shell script syntax
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+
+  # Decides on an Ubuntu runner. A skipped result must not boot macos-latest:
+  # those minutes count ten times.
+  macos-paths:
+    name: macOS path filter
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect macOS app and build-script changes
+        id: filter
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha }}"
+          git fetch --no-tags origin "$base"
+          files="$(git diff --name-only "$base" HEAD)"
+          printf '%s\n' "$files"
+          if printf '%s\n' "$files" | grep -Eq '^(macos/|scripts/build-macos-app\.sh$|scripts/release-macos\.sh$)'; then
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "app=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  macos-app:
+    name: macOS app (Swift)
+    needs: macos-paths
+    if: github.event_name == 'pull_request'
+    # macOS minutes count 10x. Boot that runner only when the app or its build
+    # scripts changed. Otherwise report success on Ubuntu so the check still exists.
+    runs-on: ${{ needs.macos-paths.outputs.app == 'true' && 'macos-latest' || 'ubuntu-latest' }}
+    steps:
+      - name: Check out repository
+        if: needs.macos-paths.outputs.app == 'true'
+        uses: actions/checkout@v4
+
+      - name: Build the Swift package
+        if: needs.macos-paths.outputs.app == 'true'
+        run: swift build --package-path macos
+
+      - name: Test the Swift package
+        if: needs.macos-paths.outputs.app == 'true'
+        run: swift test --package-path macos
+
+      - name: Skip the Swift build
+        if: needs.macos-paths.outputs.app != 'true'
+        run: echo "No changes under macos/ or the macOS build scripts."

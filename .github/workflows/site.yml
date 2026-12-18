@@ -1,0 +1,58 @@
+# Build the static site. Publishing to GitHub Pages runs only when the
+# secret VMBRIDGE_PAGES_TOKEN is set (contents write on
+# vmbridgeapp/vmbridgeapp.github.io). Use https://vmbridge.pages.dev for Cloudflare builds.
+
+name: Site
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Public origin, no trailing path"
+        required: false
+        default: "https://vmbridge.app"
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build
+        env:
+          VMBRIDGE_SITE_URL: ${{ inputs.site_url }}
+          VMBRIDGE_GSC_VERIFICATION: ${{ vars.VMBRIDGE_GSC_VERIFICATION }}
+        run: python3 site/build_site.py --out site/out
+
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        with:
+          name: vmbridge-site
+          path: site/out
+
+      - name: Publish to GitHub Pages
+        if: inputs.site_url == 'https://vmbridge.app'
+        env:
+          VMBRIDGE_PAGES_TOKEN: ${{ secrets.VMBRIDGE_PAGES_TOKEN }}
+          VMBRIDGE_SITE_URL: https://vmbridge.app
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          if [ -z "${VMBRIDGE_PAGES_TOKEN}" ]; then
+            echo "VMBRIDGE_PAGES_TOKEN is not set. The artifact was uploaded and the live site was left unchanged."
+            echo "contents:write on vmbridgeapp/vmbridgeapp.github.io is required to publish."
+            exit 0
+          fi
+          version="$(python3 -c 'from parallels_mcp import __version__; print(__version__)')"
+          dmg="vmbridge-${version}.dmg"
+          GH_TOKEN="${{ github.token }}" gh release download "v$version" \
+            --repo "$GITHUB_REPOSITORY" --pattern "$dmg" --pattern appcast.xml --dir "$RUNNER_TEMP"
+          export VMBRIDGE_DMG="$RUNNER_TEMP/$dmg"
+          export VMBRIDGE_APPCAST="$RUNNER_TEMP/appcast.xml"
+          test -f "$VMBRIDGE_APPCAST"
+          bash scripts/publish-site.sh

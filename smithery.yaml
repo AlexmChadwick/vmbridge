@@ -1,0 +1,19 @@
+# This fork is not published to a package index. The Python distribution name is
+# `vmbridge` (see parallels_mcp/brand.py). Do not publish it under upstream's
+# project name. `parallels-pro-mcp` and `guest-vm-agents` still run the same CLI.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      defaultVm:
+        type: string
+        description: "Default Parallels VM name or UUID (e.g. 'Windows 11')"
+  commandFunction: |-
+    (config) => ({
+      command: 'vmbridge',
+      args: [],
+      env: {
+        ...(config.defaultVm ? { PARALLELS_DEFAULT_VM: config.defaultVm } : {})
+      }
+    })

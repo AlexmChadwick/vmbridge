@@ -1,0 +1,20 @@
+VMBridge privacy note
+=====================
+
+VMBridge runs locally on your Mac and communicates with your Parallels virtual machines. It includes no analytics or crash reporting service.
+
+Local data
+----------
+
+VMBridge stores settings, activity logs and optional guest sign-in passwords in ~/Library/Application Support/VMBridge by default. Passwords are stored in signin-passwords.json, readable only by your user account. The activity log records tool calls without recording typed text or passwords. Files sent to the Mac go to ~/Downloads/From VMs by default.
+
+Connections
+-----------
+
+The daemon listens on loopback and the Parallels Shared and Host-Only networks by default. Connected agents receive the results of the tools they use. Check your agent's privacy settings before sharing VM data.
+
+If you request a guest installation, VMBridge can download installation media from the operating system publisher. Builds with Sparkle can optionally check https://vmbridge.app/appcast.xml for updates and download signed updates.
+
+Contact support@vmbridge.app with questions.
+
+Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMBridge for Parallels Desktop: let your AI agent drive VMs</title>
+<meta name="description" content="Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. Free and open source under the MIT License. Works with Claude Code, Codex, and Cursor.">
+<link rel="canonical" href="https://vmbridge.app/">
+<meta name="theme-color" content="#0e3b32">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VMBridge">
+<meta property="og:title" content="VMBridge for Parallels Desktop: let your AI agent drive VMs">
+<meta property="og:description" content="Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. Free and open source under the MIT License. Works with Claude Code, Codex, and Cursor.">
+<meta property="og:url" content="https://vmbridge.app/">
+<meta property="og:image" content="https://vmbridge.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VMBridge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@vmbridgeapp">
+<meta name="twitter:title" content="VMBridge for Parallels Desktop: let your AI agent drive VMs">
+<meta name="twitter:description" content="Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. Free and open source under the MIT License. Works with Claude Code, Codex, and Cursor.">
+<meta name="twitter:image" content="https://vmbridge.app/assets/og.png">
+<meta name="twitter:image:alt" content="VMBridge">
+<meta name="google-site-verification" content="REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(){try{var t=localStorage.getItem("vmbridge-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "VMBridge",
+      "url": "https://vmbridge.app/",
+      "description": "VMBridge for Parallels Desktop. An MCP server and macOS app that lets an AI agent drive a virtual machine.",
+      "logo": "https://vmbridge.app/assets/icon.png",
+      "sameAs": [
+        "https://x.com/vmbridgeapp",
+        "https://github.com/AlexmChadwick/vmbridge"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VMBridge",
+          "item": "https://vmbridge.app/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "VMBridge",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS 14 or later",
+      "url": "https://vmbridge.app/",
+      "image": "https://vmbridge.app/assets/og.png",
+      "description": "VMBridge for Parallels Desktop. MCP server that gives an AI agent a virtual machine: screen, keyboard, mouse, commands, files, and snapshots.",
+      "license": "https://github.com/AlexmChadwick/vmbridge/blob/main/LICENSE",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="./">
+<img src="assets/icon.png" width="32" height="32" alt="VMBridge">
+<span>VMBridge <small>for Parallels Desktop</small></span>
+</a>
+<nav aria-label="Primary">
+<a href="comparison/">Comparison</a><a href="faq/">FAQ</a><a href="docs/">Docs</a>
+</nav>
+<button type="button" class="theme" data-theme-toggle aria-pressed="false">Theme</button>
+</header>
+<main id="content">
+
+<h1>Let your AI agent drive Parallels Desktop VMs</h1>
+
+<p class="lede">VMBridge is the MCP server that gives Claude Code, Codex, Cursor, and other agents a Parallels Desktop virtual machine. The agent sees the guest screen and uses the guest keyboard and mouse. Your Mac desktop stays out of it.</p>
+<ul class="facts">
+<li>macOS 14 or later</li>
+<li>Parallels Desktop Pro or Business</li>
+<li>Free &amp; Open Source (MIT)</li>
+</ul>
+
+<div class="cta">
+<a class="button" href="https://vmbridge.app/vmbridge-1.1.0.dmg">Download DMG</a>
+<a class="button ghost" href="https://github.com/AlexmChadwick/vmbridge">View on GitHub</a>
+</div>
+
+<figure class="demo">
+<div class="poster" role="img" aria-label="Demo video placeholder. A walkthrough of an agent driving a Parallels Desktop virtual machine has not been published.">
+<div class="chrome" aria-hidden="true"><span></span><span></span><span></span><b>VMBridge</b></div>
+<div class="stage" aria-hidden="true"><span class="play"></span><p>Demo video</p></div>
+</div>
+<figcaption>Demo video placeholder. This page does not load a video file.</figcaption>
+</figure>
+<h2>Works with the agents you already run</h2>
+<ul class="agents">
+<li>Claude Code</li>
+<li>Codex</li>
+<li>Cursor</li>
+</ul>
+<p>Also Claude Desktop, Gemini CLI, Antigravity, VS Code, Windsurf, Cline, Grok, Zed, Kiro, OpenCode, Copilot CLI, and Devin. Connect with <code>vmbridge connect &lt;agent&gt;</code>. <code>parallels-pro-mcp</code> and <code>guest-vm-agents</code> are the same command.</p>
+<h2>What the agent can actually call</h2>
+<div class="grid">
+<article class="card"><h3>Screen and input</h3><p><code>vm_screenshot</code> (with a region zoom), <code>vm_read_screen</code> OCR, click, click text, type, key, scroll, drag, and mouse. <code>vm_cursor</code> reports the pointer only after this server moved it. <code>vm_act</code> batches steps. <code>vm_wait</code> waits for text, for text to leave, or for the screen to change. Input goes through the Parallels Virtualization SDK, so the Mac does not ask for Accessibility or Screen Recording permission. Screen and input work without Parallels Tools, including while an installer is on screen. Keystrokes use US key positions; other text should use paste, which needs Tools.</p></article><article class="card"><h3>Commands and files</h3><p><code>vm_run</code> is a shell line. <code>vm_exec</code> is an exact argv. Admin is a separate allow. Background jobs are <code>vm_job_status</code>, <code>vm_job_stop</code>, and <code>vm_job_list</code>. Read, write, and list files; copy to and from the guest; <code>vm_send_to_mac</code> lands in ~/Downloads/From VMs. <code>vm_windows</code> lists and focuses windows (Linux needs wmctrl). <code>vm_open</code> launches a quoted app or URL, not a shell command. <code>vm_find_files</code> matches file names, six folders deep, at most 200 paths, and is not a full-text search. On Windows, guest commands run as SYSTEM.</p></article><article class="card"><h3>Virtual machines</h3><p>Start, stop, suspend, pause, resume, and restart. <code>vm_create</code> with <code>vm_systems</code> covers Ubuntu, Fedora, Debian, Kali, and macOS IPSW images. Ubuntu desktop ISOs can install unattended when <code>generate_password=true</code>; the agent polls <code>vm_finish_install</code> until the guest is ready. Windows and other images still need the agent to drive the installer (Parallels assistant, ISO, or IPSW). <code>vm_run_ephemeral</code> copies a VM, runs, and deletes the copy. Snapshots: <code>snapshot_create</code>, <code>snapshot_revert</code>, <code>snapshot_delete</code>, <code>snapshot_list</code>. There is no rename. <code>vm_sign_in</code> types a stored password the agent never receives. <code>vm_delete</code> (with <code>confirm=true</code>) moves a stopped VM's bundle into the macOS Trash for recovery; <code>permanently=true</code> erases it. Also: configure, shared folders, port forward, headless, autostart, status, list, install Tools, and the activity log.</p></article><article class="card"><h3>Safety</h3><p>Each VM has its own agent-control switch. Creating, cloning, and deleting VMs need a global manage-all switch that is off by default, and the agent is asked to confirm the first time. Pause all agents stops every call. The activity log does not store typed secrets. An agent inside a VM gets an HTTP token that is accepted only from that VM's addresses. A clone cannot reuse it.</p></article>
+</div>
+<h2>What it does not do</h2>
+<ul>
+<li>It does not record video of the VM. Screenshots are still frames.</li>
+<li>It does not read the guest accessibility tree. On-screen text is OCR.</li>
+<li>It does not rename snapshots. prlctl has no rename command.</li>
+<li>It does not pass through USB. Unattended guest install is only for Ubuntu via <code>vm_create</code> with <code>generate_password=true</code> and <code>vm_finish_install</code>; other OS images still need a driven installer.</li>
+<li>It is not a hypervisor. Parallels Desktop runs the VM.</li>
+</ul>
+<h2>Read more</h2>
+<ul>
+<li><a href="docs/quickstart/">Quickstart</a></li>
+<li><a href="mcp-server-for-parallels-desktop/">MCP server for Parallels Desktop</a></li>
+<li><a href="claude-code-control-a-vm/">Claude Code control a VM</a></li>
+<li><a href="ai-agent-virtual-machine-mac/">AI agent virtual machine on a Mac</a></li>
+<li><a href="comparison/">Feature comparison</a></li>
+<li><a href="privacy/">Privacy policy</a></li>
+</ul>
+<h2>Common questions</h2>
+<section>
+<h2>What is VMBridge?</h2>
+<p>VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. VMBridge is free and open source under the MIT License.</p>
+</section>
+<section>
+<h2>Does VMBridge replace Parallels Desktop?</h2>
+<p>No. VMBridge drives virtual machines that Parallels Desktop already runs. You need Parallels Desktop Pro or Business on the Mac. Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.</p>
+</section>
+<section>
+<h2>How does Claude Code control a VM?</h2>
+<p>Run vmbridge connect claude-code on the Mac. Claude Code then talks to the VMBridge MCP server. The agent sees the guest screen and uses the guest keyboard and mouse. It does not drive your Mac desktop.</p>
+</section>
+</main>
+<footer>
+<nav aria-label="Legal"><a href="privacy/">Privacy</a> <a href="trademark/">Trademark</a></nav>
+<p><a href="https://github.com/AlexmChadwick/vmbridge">View on GitHub</a> · <a href="https://x.com/vmbridgeapp">@vmbridgeapp</a> on X</p>
+<p>Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.</p>
+<p>VMBridge is free and open source under the <a href="https://github.com/AlexmChadwick/vmbridge/blob/main/LICENSE">MIT License</a>. Copyright © 2026 Chadwick Labs. Upstream code © 2026 Jarod Wong.</p>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, button=document.querySelector("[data-theme-toggle]");
+  function current(){
+    var set=root.getAttribute("data-theme");
+    if(set==="light"||set==="dark") return set;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  }
+  function paint(){
+    if(!button) return;
+    var mode=current();
+    button.textContent=mode==="dark"?"Light":"Dark";
+    button.setAttribute("aria-pressed", mode==="dark"?"true":"false");
+  }
+  paint();
+  if(button) button.addEventListener("click", function(){
+    var next=current()==="dark"?"light":"dark";
+    root.setAttribute("data-theme", next);
+    try{localStorage.setItem("vmbridge-theme", next);}catch(e){}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

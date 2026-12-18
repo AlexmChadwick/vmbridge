@@ -1,0 +1,23 @@
+# VMBridge
+
+> VMBridge is a free, open-source MCP server for Parallels Desktop on macOS. Agents can use a virtual machine with screen, keyboard, mouse, files, commands and snapshots. Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
+
+The command is `vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases. Default site: https://vmbridge.app. Alternative host: https://vmbridge.pages.dev. X: @vmbridgeapp.
+
+## Pages
+- [VMBridge for Parallels Desktop: let your AI agent drive VMs](https://vmbridge.app/): Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. Free and open source under the MIT License. Works with Claude Code, Codex, and Cursor.
+- [MCP server for Parallels Desktop](https://vmbridge.app/mcp-server-for-parallels-desktop/): VMBridge is an MCP server for Parallels Desktop. Agents see the VM screen, type, click, run commands, and move files without touching the Mac desktop.
+- [Claude Code control a VM](https://vmbridge.app/claude-code-control-a-vm/): Use Claude Code to control a Parallels Desktop VM with VMBridge. One command connects the agent. The VM's screen, keyboard, and mouse stay inside the guest.
+- [AI agent virtual machine on Mac](https://vmbridge.app/ai-agent-virtual-machine-mac/): Give an AI agent a virtual machine on a Mac. VMBridge runs on macOS and drives Parallels Desktop guests: Linux, Windows, and macOS, with per-VM permissions.
+- [VMBridge comparison](https://vmbridge.app/comparison/): How VMBridge compares with dedicated agent VM tools. VMBridge connects an AI agent to Parallels Desktop over MCP.
+- [VMBridge FAQ](https://vmbridge.app/faq/): Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.
+- [VMBridge docs](https://vmbridge.app/docs/): Install VMBridge, connect an MCP agent, and explore the tools. The same pages are plain Markdown for people and for answer engines.
+- [VMBridge privacy policy](https://vmbridge.app/privacy/): What VMBridge stores locally, how agents connect, and how optional updates work.
+- [VMBridge trademark notice](https://vmbridge.app/trademark/): Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
+
+## Docs (Markdown)
+- [Quickstart](https://vmbridge.app/docs/quickstart/index.md): install and connect an agent.
+- [Install](https://vmbridge.app/docs/install/index.md): install the vmbridge command.
+- [Source code](https://github.com/AlexmChadwick/vmbridge) under the MIT License.
+- [MCP tools](https://vmbridge.app/docs/mcp-tools/index.md): what an agent can call.
+- [Full text](https://vmbridge.app/llms-full.txt): quotable summary of the project and its features.

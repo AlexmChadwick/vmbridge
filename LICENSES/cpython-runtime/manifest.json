@@ -1,0 +1,75 @@
+{
+  "pbs_tag": "20261026",
+  "pip": "26.2.2",
+  "note": "Reference snapshot of python-build-standalone tag 20261026, the newest published tag on 2026-11-10. uv python install 3.12 is not pinned. The macOS build regenerates the shipped notices from the staged prefix and fails if that prefix's BUILD tag, pip version, or downloads.json pins disagree with this file. Regenerate this snapshot when the tag in the prefix changes.",
+  "libraries": [
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "license": "bzip2-1.0.6",
+      "file": "LICENSE.bzip2.txt"
+    },
+    {
+      "name": "expat",
+      "version": "2.9.0",
+      "license": "MIT",
+      "file": "LICENSE.expat.txt"
+    },
+    {
+      "name": "libffi",
+      "version": "3.8.0",
+      "license": "MIT",
+      "file": "LICENSE.libffi.txt"
+    },
+    {
+      "name": "mpdecimal",
+      "version": "4.0.0",
+      "license": "BSD-2-Clause",
+      "file": "LICENSE.mpdecimal.txt"
+    },
+    {
+      "name": "OpenSSL",
+      "version": "3.5.9",
+      "license": "Apache-2.0",
+      "file": "LICENSE.openssl-3.txt",
+      "heading": "OpenSSL 3.5.9 (CPython runtime)"
+    },
+    {
+      "name": "SQLite",
+      "version": "3.53.1",
+      "license": "Public-Domain",
+      "file": "LICENSE.sqlite.txt",
+      "heading": "SQLite 3.53.1 (autoconf 3530100)"
+    },
+    {
+      "name": "Tcl",
+      "version": "9.0.4",
+      "license": "TCL",
+      "file": "LICENSE.tcl.txt"
+    },
+    {
+      "name": "Tk",
+      "version": "9.0.4",
+      "license": "TCL",
+      "file": "LICENSE.tcl.txt"
+    },
+    {
+      "name": "libuuid",
+      "version": "1.0.3",
+      "license": "BSD-3-Clause",
+      "file": "LICENSE.libuuid.txt"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.4",
+      "license": "0BSD",
+      "file": "LICENSE.liblzma.txt"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.7",
+      "license": "BSD-3-Clause",
+      "file": "LICENSE.zstd.txt"
+    }
+  ]
+}

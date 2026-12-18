@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMBridge FAQ</title>
+<meta name="description" content="Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.">
+<link rel="canonical" href="https://vmbridge.app/faq/">
+<meta name="theme-color" content="#0e3b32">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VMBridge">
+<meta property="og:title" content="VMBridge FAQ">
+<meta property="og:description" content="Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.">
+<meta property="og:url" content="https://vmbridge.app/faq/">
+<meta property="og:image" content="https://vmbridge.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VMBridge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@vmbridgeapp">
+<meta name="twitter:title" content="VMBridge FAQ">
+<meta name="twitter:description" content="Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.">
+<meta name="twitter:image" content="https://vmbridge.app/assets/og.png">
+<meta name="twitter:image:alt" content="VMBridge">
+<meta name="google-site-verification" content="REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN">
+<link rel="icon" href="../assets/icon.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+(function(){try{var t=localStorage.getItem("vmbridge-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "VMBridge",
+      "url": "https://vmbridge.app/",
+      "description": "VMBridge for Parallels Desktop. An MCP server and macOS app that lets an AI agent drive a virtual machine.",
+      "logo": "https://vmbridge.app/assets/icon.png",
+      "sameAs": [
+        "https://x.com/vmbridgeapp",
+        "https://github.com/AlexmChadwick/vmbridge"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VMBridge",
+          "item": "https://vmbridge.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Questions about VMBridge",
+          "item": "https://vmbridge.app/faq/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is VMBridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. VMBridge is free and open source under the MIT License."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does VMBridge replace Parallels Desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. VMBridge drives virtual machines that Parallels Desktop already runs. You need Parallels Desktop Pro or Business on the Mac. Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Claude Code control a VM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run vmbridge connect claude-code on the Mac. Claude Code then talks to the VMBridge MCP server. The agent sees the guest screen and uses the guest keyboard and mouse. It does not drive your Mac desktop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I find the source code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VMBridge is free and open source under the MIT License. Browse the code, report issues, and contribute at https://github.com/AlexmChadwick/vmbridge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is VMBridge different from standalone agent VM apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standalone agent VM apps bundle their own hypervisor. VMBridge is an independent agent layer on Parallels Desktop. It does not include an independent hypervisor, Windows engine, or custom VM file format. See the comparison page for a feature-by-feature map."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the DMG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the notarized disk image from this website, drag VMBridge to Applications, and open it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What leaves this Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VMBridge runs locally. Connected agents receive tool results. Guest installation can download images from the operating system publisher. Builds with Sparkle can check https://vmbridge.app/appcast.xml for updates. VMBridge includes no analytics or crash reporting service."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+<a class="brand" href="../">
+<img src="../assets/icon.png" width="32" height="32" alt="VMBridge">
+<span>VMBridge <small>for Parallels Desktop</small></span>
+</a>
+<nav aria-label="Primary">
+<a href="../comparison/">Comparison</a><a href="../faq/" aria-current="page">FAQ</a><a href="../docs/">Docs</a>
+</nav>
+<button type="button" class="theme" data-theme-toggle aria-pressed="false">Theme</button>
+</header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">VMBridge</a> <span aria-hidden="true">/</span> <span>Questions about VMBridge</span></nav>
+<h1>Questions about VMBridge</h1>
+<section>
+<h2>What is VMBridge?</h2>
+<p>VMBridge is a macOS app for Parallels Desktop. It gives an AI agent a virtual machine as its own computer over MCP: screen, keyboard, mouse, commands, files, and snapshots. VMBridge is free and open source under the MIT License.</p>
+</section>
+<section>
+<h2>Does VMBridge replace Parallels Desktop?</h2>
+<p>No. VMBridge drives virtual machines that Parallels Desktop already runs. You need Parallels Desktop Pro or Business on the Mac. Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.</p>
+</section>
+<section>
+<h2>How does Claude Code control a VM?</h2>
+<p>Run vmbridge connect claude-code on the Mac. Claude Code then talks to the VMBridge MCP server. The agent sees the guest screen and uses the guest keyboard and mouse. It does not drive your Mac desktop.</p>
+</section>
+<section>
+<h2>Where can I find the source code?</h2>
+<p>VMBridge is free and open source under the MIT License. Browse the code, report issues, and contribute at https://github.com/AlexmChadwick/vmbridge.</p>
+</section>
+<section>
+<h2>How is VMBridge different from standalone agent VM apps?</h2>
+<p>Standalone agent VM apps bundle their own hypervisor. VMBridge is an independent agent layer on Parallels Desktop. It does not include an independent hypervisor, Windows engine, or custom VM file format. See the comparison page for a feature-by-feature map.</p>
+</section>
+<section>
+<h2>Where is the DMG?</h2>
+<p>Download the notarized disk image from this website, drag VMBridge to Applications, and open it.</p>
+</section>
+<section>
+<h2>What leaves this Mac?</h2>
+<p>VMBridge runs locally. Connected agents receive tool results. Guest installation can download images from the operating system publisher. Builds with Sparkle can check https://vmbridge.app/appcast.xml for updates. VMBridge includes no analytics or crash reporting service.</p>
+</section>
+</main>
+<footer>
+<nav aria-label="Legal"><a href="../privacy/">Privacy</a> <a href="../trademark/">Trademark</a></nav>
+<p><a href="https://github.com/AlexmChadwick/vmbridge">View on GitHub</a> · <a href="https://x.com/vmbridgeapp">@vmbridgeapp</a> on X</p>
+<p>Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.</p>
+<p>VMBridge is free and open source under the <a href="https://github.com/AlexmChadwick/vmbridge/blob/main/LICENSE">MIT License</a>. Copyright © 2026 Chadwick Labs. Upstream code © 2026 Jarod Wong.</p>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, button=document.querySelector("[data-theme-toggle]");
+  function current(){
+    var set=root.getAttribute("data-theme");
+    if(set==="light"||set==="dark") return set;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  }
+  function paint(){
+    if(!button) return;
+    var mode=current();
+    button.textContent=mode==="dark"?"Light":"Dark";
+    button.setAttribute("aria-pressed", mode==="dark"?"true":"false");
+  }
+  paint();
+  if(button) button.addEventListener("click", function(){
+    var next=current()==="dark"?"light":"dark";
+    root.setAttribute("data-theme", next);
+    try{localStorage.setItem("vmbridge-theme", next);}catch(e){}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

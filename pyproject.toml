@@ -1,0 +1,77 @@
+[project]
+# Keep in sync with parallels_mcp/brand.py DISTRIBUTION_NAME.
+# Do not publish this as parallels-pro-mcp-server: that name belongs to the upstream project.
+name = "vmbridge"
+dynamic = ["version"]
+description = "VMBridge for Parallels Desktop. Give AI agents a virtual machine as their own computer: screen, keyboard and mouse, commands, files, snapshots, sign-in, per-VM permissions and agents inside the VM, over MCP."
+# A short readme, the same text as description. README.md is the GitHub page
+# and names other products; that page must not become the wheel's Description.
+readme = { text = "VMBridge for Parallels Desktop. Give AI agents a virtual machine as their own computer: screen, keyboard and mouse, commands, files, snapshots, sign-in, per-VM permissions and agents inside the VM, over MCP.", content-type = "text/plain" }
+license = "MIT"
+license-files = ["LICENSE", "LICENSES/MIT-upstream", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Jarod Wong" },
+    { name = "Alex Chadwick" },
+]
+keywords = [
+    "mcp",
+    "parallels",
+    "virtualization",
+    "ai",
+    "llm",
+    "automation",
+    "macos",
+    "computer-use",
+    "agents",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "mcp>=2.0,<2.4",  # unit suite and live harness pass on 2.0.x (locked) and 2.3.0
+    "pydantic>=2.0,<3",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+]
+
+[project.urls]
+Homepage = "https://vmbridge.app"
+Repository = "https://github.com/AlexmChadwick/vmbridge"
+Issues = "https://github.com/AlexmChadwick/vmbridge/issues"
+Upstream = "https://github.com/PopBot/parallels-pro-mcp-server"
+
+[project.scripts]
+# vmbridge is the command. The other two names stay so existing agent configs keep working.
+vmbridge = "parallels_mcp.server:main"
+parallels-pro-mcp = "parallels_mcp.server:main"
+guest-vm-agents = "parallels_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "parallels_mcp/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["parallels_mcp"]
+
+# vm_changelog reads it from the package when installed from a wheel (no checkout next to it).
+[tool.hatch.build.targets.wheel.force-include]
+"CHANGELOG.md" = "parallels_mcp/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "coverage>=7.0",
+]

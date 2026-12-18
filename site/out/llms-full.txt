@@ -1,0 +1,200 @@
+# VMBridge
+
+> VMBridge is a free, open-source MCP server for Parallels Desktop on macOS. Agents can use a virtual machine with screen, keyboard, mouse, files, commands and snapshots. Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
+
+The command is `vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases. Default site: https://vmbridge.app. Alternative host: https://vmbridge.pages.dev. X: @vmbridgeapp.
+
+## Pages
+- [VMBridge for Parallels Desktop: let your AI agent drive VMs](https://vmbridge.app/): Let your AI agent drive Parallels Desktop VMs. VMBridge is an MCP server for macOS 14 or later. Free and open source under the MIT License. Works with Claude Code, Codex, and Cursor.
+- [MCP server for Parallels Desktop](https://vmbridge.app/mcp-server-for-parallels-desktop/): VMBridge is an MCP server for Parallels Desktop. Agents see the VM screen, type, click, run commands, and move files without touching the Mac desktop.
+- [Claude Code control a VM](https://vmbridge.app/claude-code-control-a-vm/): Use Claude Code to control a Parallels Desktop VM with VMBridge. One command connects the agent. The VM's screen, keyboard, and mouse stay inside the guest.
+- [AI agent virtual machine on Mac](https://vmbridge.app/ai-agent-virtual-machine-mac/): Give an AI agent a virtual machine on a Mac. VMBridge runs on macOS and drives Parallels Desktop guests: Linux, Windows, and macOS, with per-VM permissions.
+- [VMBridge comparison](https://vmbridge.app/comparison/): How VMBridge compares with dedicated agent VM tools. VMBridge connects an AI agent to Parallels Desktop over MCP.
+- [VMBridge FAQ](https://vmbridge.app/faq/): Answers about VMBridge for Parallels Desktop: the MCP server, Claude Code, the DMG, privacy, and feature comparison.
+- [VMBridge docs](https://vmbridge.app/docs/): Install VMBridge, connect an MCP agent, and explore the tools. The same pages are plain Markdown for people and for answer engines.
+- [VMBridge privacy policy](https://vmbridge.app/privacy/): What VMBridge stores locally, how agents connect, and how optional updates work.
+- [VMBridge trademark notice](https://vmbridge.app/trademark/): Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
+
+## Docs (Markdown)
+- [Quickstart](https://vmbridge.app/docs/quickstart/index.md): install and connect an agent.
+- [Install](https://vmbridge.app/docs/install/index.md): install the vmbridge command.
+- [Source code](https://github.com/AlexmChadwick/vmbridge) under the MIT License.
+- [MCP tools](https://vmbridge.app/docs/mcp-tools/index.md): what an agent can call.
+- [Full text](https://vmbridge.app/llms-full.txt): quotable summary of the project and its features.
+
+## Quotable facts
+
+VMBridge is the product name. The tagline is for Parallels Desktop. The product name does not include the word Parallels.
+
+Hero: Let your AI agent drive Parallels Desktop VMs.
+
+VMBridge is free and open source under the MIT License. Source code and issues are at https://github.com/AlexmChadwick/vmbridge.
+
+Host requirements: macOS 14 or later, Parallels Desktop Pro or Business. The command is vmbridge. Works with Claude Code, Codex, Cursor, and other MCP clients.
+
+VMBridge is not a hypervisor. It drives virtual machines that Parallels Desktop runs. It does not record VM video, does not expose a guest accessibility tree (it uses OCR), and cannot rename snapshots because prlctl has no rename.
+
+VMBridge is an independent agent layer for Parallels Desktop.
+
+Parallels is a registered trademark of Parallels International GmbH. VMBridge is not affiliated with or endorsed by Parallels.
+
+## Docs
+
+# Quickstart
+
+Give an agent a Parallels Desktop virtual machine. The host needs macOS 14 or later and Parallels Desktop Pro or Business.
+
+## Install the command
+
+Download the DMG from the VMBridge site, drag VMBridge to Applications, and open it. The app includes the command at `/Applications/VMBridge.app/Contents/Resources/cli/vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases for the same command.
+
+## Connect Claude Code, Codex, or Cursor
+
+```
+vmbridge connect claude-code
+vmbridge connect codex
+vmbridge connect cursor
+vmbridge connect list
+```
+
+Quit the agent and open it again so it loads the server. The same command covers Claude Desktop, Gemini CLI, VS Code, Windsurf, Cline, and the other MCP clients the app lists.
+
+## Let it look at the guest
+
+The agent can take a screenshot, read the text on the screen, click, and type. Those tools use the virtual machine's keyboard and mouse. They do not need Parallels Tools, which is how an agent can drive an installer. Commands, files, and the clipboard do need Parallels Tools.
+
+## Stop it
+
+Pause all agents from the menu-bar app, or turn off agent control for that VM. Either one is checked on the next tool call.
+
+Source: https://vmbridge.app/docs/quickstart/index.md
+
+# Install VMBridge
+
+VMBridge is a macOS app for Parallels Desktop. The host needs macOS 14 or later and Parallels Desktop Pro or Business, because the tools use prlctl and the Parallels Virtualization SDK.
+
+## Install the app and command
+
+Download the DMG from the VMBridge site, drag VMBridge to Applications, and open it. The app includes the `vmbridge` command at `/Applications/VMBridge.app/Contents/Resources/cli/vmbridge`. `parallels-pro-mcp` and `guest-vm-agents` are aliases for the same command.
+
+## Connect an agent
+
+```
+vmbridge connect claude-code
+vmbridge connect list
+```
+
+The same connect command covers Claude Desktop, Codex, Cursor, VS Code, Windsurf, Cline, Gemini CLI, and other MCP clients.
+
+## Where state lives
+
+The default folder is ~/Library/Application Support/VMBridge. Set VMBRIDGE_HOME to move it. PARALLELS_MCP_HOME still works. On first launch an older Application Support folder is moved here. If that move fails, the older folder is still used.
+
+Source: https://vmbridge.app/docs/install/index.md
+
+# MCP tools for a Parallels Desktop VM
+
+VMBridge speaks MCP. An agent on the Mac starts `vmbridge` over stdio. An agent inside a VM uses the daemon on the Parallels Shared or Host-Only network, with a token that works only for that VM.
+
+The complete reference, including every tool, parameter, and default, is on the [MCP tools page](/docs/mcp-tools/).
+
+## Tool index
+
+### Discovery
+
+- `vm_list`
+- `vm_status`
+- `agent_status`
+- `vm_log`
+- `vm_doctor`
+- `vm_changelog`
+
+### Screen and input
+
+- `vm_screenshot`
+- `vm_read_screen`
+- `vm_find_text`
+- `vm_wait`
+- `vm_click`
+- `vm_click_text`
+- `vm_mouse`
+- `vm_cursor`
+- `vm_drag`
+- `vm_scroll`
+- `vm_type`
+- `vm_key`
+- `vm_send_keys`
+- `vm_act`
+- `vm_set_resolution`
+
+### Sign-in and secrets
+
+- `vm_sign_in`
+- `vm_set_signin_password`
+- `vm_type_secret`
+
+### Commands and jobs
+
+- `vm_run`
+- `vm_exec`
+- `vm_job_status`
+- `vm_job_stop`
+- `vm_job_list`
+- `vm_job_prune`
+
+### Files and clipboard
+
+- `vm_read_file`
+- `vm_write_file`
+- `vm_list_dir`
+- `vm_copy_to_guest`
+- `vm_copy_from_guest`
+- `vm_send_to_mac`
+- `vm_clipboard`
+- `vm_windows`
+- `vm_open`
+- `vm_find_files`
+
+### Power
+
+- `vm_start`
+- `vm_stop`
+- `vm_suspend`
+- `vm_resume`
+- `vm_pause`
+- `vm_restart`
+- `vm_wait_ready`
+
+### Snapshots and notes
+
+- `snapshot_list`
+- `snapshot_create`
+- `snapshot_revert`
+- `snapshot_delete`
+- `agent_notes`
+
+### Manage VMs
+
+- `vm_create`
+- `vm_finish_install`
+- `vm_systems`
+- `vm_clone`
+- `vm_delete`
+- `vm_configure`
+- `vm_set_headless`
+- `vm_set_network_condition`
+- `vm_share_folder`
+- `vm_unshare_folder`
+- `vm_port_forward`
+- `vm_install_tools`
+- `vm_optimize_windows`
+- `vm_run_ephemeral`
+
+## What it does not do
+
+- It does not record video of the VM.
+- It does not read the guest accessibility tree. On-screen text is OCR.
+- It does not rename snapshots. prlctl has no rename.
+- It is not a hypervisor. Parallels Desktop runs the VM.
+
+Source: https://vmbridge.app/docs/mcp-tools/index.md
